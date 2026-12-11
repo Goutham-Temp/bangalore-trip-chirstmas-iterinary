@@ -76,7 +76,9 @@ function createStop(stop, index) {
   ` : "";
   const badge = stop.badge ? `<span class="badge">${escapeHtml(stop.badge)}</span>` : "";
   const map = stop.map ? `<a class="button button--small" href="${stop.map}" target="_blank" rel="noopener">📍 Map</a>` : "";
-  const video = stop.video ? `<a class="button button--small button--video" href="${stop.video}" target="_blank" rel="noopener">▶ Video</a>` : "";
+  const videoUrls = [].concat(stop.video || []);
+  const video = videoUrls.map((url, i) => `<a class="button button--small button--video" href="${url}" target="_blank" rel="noopener">▶ Video${videoUrls.length > 1 ? ` ${i + 1}` : ""}</a>`).join("");
+  const note = stop.note ? `<p class="stop-note">ℹ️ ${escapeHtml(stop.note)}</p>` : "";
   const travelClass = stop.type === "travel" ? " stop-card--travel" : "";
 
   return `
@@ -95,6 +97,7 @@ function createStop(stop, index) {
             <span class="type-label">${getTypeLabel(stop.type)}</span>
           </div>
           ${stop.subtitle ? `<p>${escapeHtml(stop.subtitle)}</p>` : ""}
+          ${note}
           ${map || video ? `<div class="stop-card__actions">${map}${video}</div>` : ""}
         </div>
       </div>

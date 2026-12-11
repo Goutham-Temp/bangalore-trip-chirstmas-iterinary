@@ -1,4 +1,4 @@
-# Bengaluru Family Christmas · 2026
+# Bengaluru Christmas Weekend · 2026
 
 Static HTML/CSS/JavaScript trip planner for 25–28 December 2026.
 
@@ -19,6 +19,9 @@ Each stop supports:
 - `map`
 - `video`
 - `badge`
+- `note` (highlighted callout under the description)
+
+`video` can be one URL or an array of URLs (one button each).
 
 Example:
 
@@ -63,16 +66,6 @@ Put photos in `images/` and use paths such as:
 ```js
 image: "images/lalbagh.jpg"
 ```
-
-## Important venue labels
-
-The itinerary keeps these exact labels from the plan:
-
-- Big Bay
-- Gufha Kumarapark
-- Aquarium Paradise
-
-Verify final map pins and booking details before departure.
 
 ## Hosting
 
